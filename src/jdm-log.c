@@ -74,8 +74,10 @@ void jdm_log_message(int level, const char *file, int line, const char *fmt,
   char timestamp[64] = "";
   if (enable_timestamp) {
     time_t now = time(NULL);
-    struct tm *tm_info = localtime(&now);
-    strftime(timestamp, sizeof(timestamp), timestamp_format, tm_info);
+    struct tm tm_info;
+    if (localtime_r(&now, &tm_info) != NULL) {
+      strftime(timestamp, sizeof(timestamp), timestamp_format, &tm_info);
+    }
   }
 
   // Format the log message

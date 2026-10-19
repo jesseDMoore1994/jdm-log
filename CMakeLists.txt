@@ -6,6 +6,36 @@ project(jdm-log VERSION 1.0 LANGUAGES C)
 # Set the C standard to C11
 set(CMAKE_C_STANDARD 11)
 
+option(ENABLE_ASAN "Enable Address Sanitizer" OFF)
+
+if(ENABLE_ASAN)
+    message(STATUS "Address sanitizer enabled")
+    
+    # Add sanitizer flags for both compiling and linking
+    add_compile_options(-fsanitize=address -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=address)
+endif()
+
+option(ENABLE_UBSAN "Enable UB Sanitizer" OFF)
+
+if(ENABLE_UBSAN)
+    message(STATUS "UB sanitizer enabled")
+    
+    # Add sanitizer flags for both compiling and linking
+    add_compile_options(-fsanitize=undefined -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=undefined)
+endif()
+
+option(ENABLE_TSAN "Enable Thread Sanitizer" OFF)
+
+if(ENABLE_TSAN)
+    message(STATUS "Thread sanitizer enabled")
+    
+    # Add sanitizer flags for both compiling and linking
+    add_compile_options(-fsanitize=thread -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=thread)
+endif()
+
 # Add the source files for the jdm-log library
 set(SOURCES
     src/jdm-log.c
